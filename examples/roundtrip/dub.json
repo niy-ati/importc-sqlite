@@ -1,0 +1,5 @@
+{
+    "name": "sqlite-roundtrip-example",
+    "description": "Zero-wrapper smoke test: create a table, insert a row, read it back via sqlite.",
+    "dependencies": { "sqlite": { "path": "../.." } }
+}
