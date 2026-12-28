@@ -10,12 +10,13 @@ sqlite's amalgamation with zero hand-written D bindings.
   Also needs `-P=/FIimportc_msvc_builtins.h` on the Windows side, same
   requirement sljit already has (see its README) - not yet in a stable dmd
   release, so this package needs dmd built from master, not a release zip.
-- **Linux:** `__int128 not supported` (still open upstream as
-  [dlang/dmd#21543](https://github.com/dlang/dmd/issues/21543)) came from
-  glibc's own `linux/types.h`, pulled in even with `-DSQLITE_DISABLE_INTRINSIC`.
-  Worked around with `-P=-U__SIZEOF_INT128__`, which just makes ImportC's
-  preprocessor pass skip that header's `__int128` typedefs the same way it
-  would've skipped them on a compiler that genuinely lacked the type.
+- **Linux:** `__int128 not supported`, from glibc's own `linux/types.h`
+  pulled in even with `-DSQLITE_DISABLE_INTRINSIC`, is fixed upstream
+  ([dlang/dmd#24803](https://github.com/dlang/dmd/pull/24803), closing
+  [dlang/dmd#21543](https://github.com/dlang/dmd/issues/21543)) by undef'ing
+  `__SIZEOF_INT128__` for ImportC on Linux, same as already done for
+  `__APPLE__`/`__ANDROID__`. Not yet in a stable dmd release, so this
+  package needs dmd built from master, same as the Windows case above.
 
 sqlite auto-enables `SQLITE_USE_SEH` under `_MSC_VER`, wrapping its WAL mmap
 code in `__try`/`__except`. ImportC doesn't support that (the hardware

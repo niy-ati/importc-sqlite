@@ -4,6 +4,6 @@
     "license": "blessing",
     "sourceFiles": ["sqlite_src/sqlite3.c"],
     "importPaths": ["sqlite_src"],
-    "dflags-posix": ["-P=-DSQLITE_DISABLE_INTRINSIC", "-P=-U__SIZEOF_INT128__"],
+    "dflags-posix": ["-P=-DSQLITE_DISABLE_INTRINSIC"],
     "dflags-windows": ["-P=-DSQLITE_OMIT_SEH", "-P=/FIimportc_msvc_builtins.h"]
 }
